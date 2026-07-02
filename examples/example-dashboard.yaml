@@ -1,0 +1,66 @@
+# Example configurations for Problem List Card
+# Copy any one of these cards into a dashboard view.
+
+# 1. Minimal / default configuration.
+# Finds binary_sensor.*_problem entities, hides ones that are "off",
+# and collapses to nothing when there are no active problems.
+- type: custom:problem-list-card
+
+# 2. Titled card, sorted by severity, grouped with counts.
+- type: custom:problem-list-card
+  title: Active Problems
+  sort_by_severity: true
+  group_by_category: true
+  show_counts: true
+
+# 3. Show everything, including entities without an active problem.
+- type: custom:problem-list-card
+  title: All Monitored Sensors
+  hide_ok: false
+  show_state: true
+
+# 4. Custom colours and a custom priority mapping
+# (e.g. if your integration uses 1 = lowest, 5 = highest severity instead).
+- type: custom:problem-list-card
+  title: Custom Severity Scheme
+  colors:
+    critical: "#b71c1c"
+    major: "#e65100"
+    minor: "#f9a825"
+    warning: "#1565c0"
+    information: "#2e7d32"
+    none: "#757575"
+  priority_map:
+    0: none
+    1: information
+    2: warning
+    3: minor
+    4: major
+    5: critical
+
+# 5. Everything switched on: icon, name, state, time-since,
+# tap-to-more-info, and a visible "all clear" message for when
+# there are no active problems (handy if you're sharing this card).
+- type: custom:problem-list-card
+  title: Problems (full features)
+  show_icon: true
+  show_name: true
+  show_state: true
+  show_time_since: true
+  tap_action: more-info
+  sort_by_severity: true
+  group_by_category: true
+  show_counts: true
+  show_all_clear_message: true
+  all_clear_message: "✅ All clear"
+
+# 6. Fine-tuning which entities appear: widen the pattern to also catch
+# "_fault" sensors, but explicitly exclude one noisy sensor and pull in
+# one extra entity that doesn't match the pattern at all.
+- type: custom:problem-list-card
+  title: Problems & Faults
+  entity_pattern: "binary_sensor\\..*_(problem|fault)"
+  exclude_entities:
+    - binary_sensor.printer_toner_problem
+  include_entities:
+    - binary_sensor.ups_on_battery
